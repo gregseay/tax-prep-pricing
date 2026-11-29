@@ -75,7 +75,7 @@
       color: var(--navy);
       margin-bottom: 6px;
     }
-    .field select {
+    .field select, .q-row select {
       width: 100%;
       padding: 10px 14px;
       border: 1.5px solid var(--border);
@@ -93,10 +93,23 @@
       background-position: right 14px center;
       padding-right: 38px;
     }
-    .field select:focus { border-color: var(--navy); background-color: #fff; }
+    .q-row select:focus, .field select:focus { border-color: var(--navy); background-color: #fff; }
     .hint { font-size: 0.78rem; color: var(--muted); margin-top: 5px; }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    /* One question per row: question on the left, answer on the right */
+    .q-list { margin-bottom: 18px; }
+    .q-row {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-row:first-child { padding-top: 2px; }
+    .q-row[hidden] { display: none; }
+    .q-row label { display: block; font-size: 0.92rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
+    .q-row .hint { margin-top: 3px; line-height: 1.4; }
 
     /* What's included call-out */
     .tier-callout {
@@ -142,6 +155,132 @@
       line-height: 1.45;
     }
 
+    /* Plan comparison table (mirrors the one-pager) */
+    .plan-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .plan-table col.c-tier { width: 108px; }
+    .plan-table th.feat-head {
+      text-align: left;
+      vertical-align: bottom;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      padding: 0 10px 10px 0;
+      border-bottom: 1.5px solid var(--text);
+    }
+    .plan-table th.tier-head {
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 14px 4px 12px;
+      cursor: pointer;
+    }
+    .plan-table td.feat {
+      font-size: 0.88rem;
+      color: var(--text);
+      padding: 11px 12px 11px 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.3;
+    }
+    .plan-table td.cell {
+      text-align: center;
+      vertical-align: middle;
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+      cursor: pointer;
+    }
+    .plan-table td.cell svg { display: block; margin: 0 auto; }
+    .plan-table td.feat { padding: 0; }
+    .feat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px 11px 0;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .feat-btn:hover .feat-name { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+    .feat-btn .chev { flex: none; transition: transform 0.2s; color: var(--slate); }
+    .feat-btn[aria-expanded="true"] .chev { transform: rotate(180deg); color: var(--navy); }
+    .feat-btn[aria-expanded="true"] .feat-name { color: var(--navy); font-weight: 600; }
+    .feat-desc {
+      display: none;
+      padding: 0 12px 12px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .feat-desc.open { display: block; }
+    .desc-row { display: none; }
+    .desc-row td {
+      padding: 10px 12px 12px;
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .plan-table td.cell { vertical-align: top; padding-top: 9px; }
+    .plan-hint { font-size: 0.76rem; color: var(--muted); margin: -4px 0 10px; }
+    .plan-table .t-strategic { background: #003A70; }
+    .plan-table .t-proactive { background: #8E9FBC; }
+    .plan-table .t-compliant { background: #464B5C; }
+    .plan-table th.tier-head.sel { box-shadow: inset 0 -4px 0 #fff; }
+    .plan-table td.price-label {
+      text-align: right;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 14px 12px 14px 0;
+      border-top: 1.5px solid var(--text);
+    }
+    .plan-table td.price {
+      text-align: center;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 14px 4px;
+      cursor: pointer;
+    }
+    .plan-table td.choose { padding: 8px 0 0; text-align: center; }
+    .plan-table td.choose:not(:last-child) { padding-right: 0; }
+    .choose-btn {
+      width: calc(100% - 6px);
+      padding: 8px 2px;
+      border-radius: 6px;
+      border: 1.5px solid currentColor;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .choose-btn.c-strategic { color: #003A70; }
+    .choose-btn.c-proactive { color: #5d7193; }
+    .choose-btn.c-compliant { color: #464B5C; }
+    .choose-btn.selected { color: #fff; border-color: transparent; }
+    .choose-btn.selected::before { content: '✓ '; }
+    .choose-btn.selected.c-strategic { background: #003A70; }
+    .choose-btn.selected.c-proactive { background: #8E9FBC; }
+    .choose-btn.selected.c-compliant { background: #464B5C; }
+    .plan-notes {
+      margin: 12px 0 4px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .plan-notes p + p { margin-top: 4px; }
+
     .breakdown {
       margin-top: 8px;
       border: 1.5px solid var(--border);
@@ -165,6 +304,30 @@
 
     .result-box { margin-top: 18px; background: var(--navy); border-radius: 10px; padding: 20px 24px; }
     .result-box .rb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cta {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cta p { color: rgba(255,255,255,0.85); font-size: 0.84rem; line-height: 1.45; }
+    .cta-btn {
+      flex: none;
+      display: inline-block;
+      padding: 12px 22px;
+      background: #fff;
+      color: var(--navy);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .cta-btn:hover { background: #e6ecf4; }
     .result-label {
       color: rgba(255,255,255,0.75);
       font-size: 0.78rem;
@@ -193,10 +356,34 @@
     @media (max-width: 480px) {
       .widget-body { padding: 20px 18px; }
       .widget-header { padding: 12px 10px 0; }
-      .two-col { grid-template-columns: 1fr; gap: 0; }
+      .q-row { grid-template-columns: 1fr; gap: 8px; }
       .tier-callout ul { columns: 1; }
+      .plan-table col.c-tier { width: 56px; }
+      .plan-table th.feat-head { font-size: 0.62rem; letter-spacing: 0.04em; }
+      .plan-table th.tier-head { font-size: 0.56rem; letter-spacing: 0; padding: 10px 0; }
+      .plan-table td.feat { font-size: 0.8rem; }
+      .plan-table td.cell { padding-top: 10px; }
+      .plan-table td.cell svg { width: 18px; height: 18px; }
+      .plan-table td.price { font-size: 0.8rem; padding: 12px 0; }
+      .plan-table td.price-label { font-size: 0.74rem; padding-right: 8px; }
+      .feat-btn { padding: 10px 6px 10px 0; gap: 4px; }
+      .feat-btn .chev { width: 11px; height: 11px; }
+      .feat-desc, .feat-desc.open { display: none; }
+      .desc-row.open { display: table-row; }
+      .choose-btn { font-size: 0.62rem; padding: 7px 0; width: calc(100% - 4px); }
+      .choose-btn.selected::before { content: ''; }
       .result-amount { font-size: 1.7rem; }
+      .result-box { padding: 18px 18px; }
+      .cta { flex-direction: column; align-items: stretch; text-align: center; }
+      .cta-btn { text-align: center; }
       .tab { font-size: 0.68rem; padding: 9px 4px; }
+    }
+    @media (max-width: 340px) {
+      .widget-body { padding: 18px 14px; }
+      .plan-table col.c-tier { width: 50px; }
+      .plan-table th.tier-head { font-size: 0.5rem; }
+      .plan-table td.price { font-size: 0.74rem; }
+      .choose-btn { font-size: 0.56rem; }
     }
   </style>
 </head>
@@ -214,52 +401,62 @@
     <!-- ============ PERSONAL ============ -->
     <div id="panel-ind" class="panel active">
 
-      <div class="section-label">How we work together</div>
-      <div class="field">
-        <label for="ind-tier">Choose your plan</label>
-        <select id="ind-tier" onchange="calcInd()"></select>
+      <div class="section-label">Choose your plan</div>
+      <div class="plan-hint">Click any item to see what it includes.</div>
+      <table class="plan-table" id="ind-plans"></table>
+      <div class="plan-notes">
+        <p>*Protection Plus is a third-party company not affiliated with Cornerstone CPA, LLC. Audit assistance and representation from Cornerstone CPA is not included, but is available as a separate engagement.</p>
+        <p>**Pricing varies and is based on the complexity of your return(s). Your estimate below adjusts for your situation.</p>
       </div>
-      <div class="tier-callout" id="ind-tier-callout"></div>
 
       <div class="section-label">A little about you</div>
-      <div class="two-col">
-        <div class="field">
-          <label for="ind-rentals">Rental properties you own</label>
+      <div class="q-list">
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ind-rentals">Rental properties you own</label>
+            <div class="hint">First 2 are included. Count each property you rent out.</div>
+          </div>
           <select id="ind-rentals" onchange="calcInd()"></select>
-          <div class="hint">First 2 are included. Count each property you rent out.</div>
         </div>
-        <div class="field">
-          <label for="ind-k1">Partnerships or funds you've invested in</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ind-k1">Businesses or funds you own a share of</label>
+            <div class="hint">Any partnership, S corp, or fund that sends you a K-1 each year. Leave out any we prepare for you.</div>
+          </div>
           <select id="ind-k1" onchange="calcInd()"></select>
-          <div class="hint">Any that send you a K-1 tax form each year. Leave out any we prepare for you.</div>
         </div>
-      </div>
-      <div class="two-col">
-        <div class="field">
-          <label for="ind-schc">Do you run a business or farm besides rentals?</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ind-schc">Do you run a business or farm besides rentals?</label>
+            <div class="hint">Pick the option that fits best</div>
+          </div>
           <select id="ind-schc" onchange="calcInd()">
             <option value="none" selected>No</option>
-            <option value="l1">Yes, just me, no equipment or staff</option>
-            <option value="l2">Yes, I use equipment or a work vehicle</option>
-            <option value="l3">Yes, I have employees on payroll</option>
+            <option value="l1">Yes, just me</option>
+            <option value="l2">Yes, with equipment or a vehicle</option>
+            <option value="l3">Yes, with employees</option>
           </select>
         </div>
-        <div class="field">
-          <label for="ind-states">Other states you own property or earn money in</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ind-states">Other states you own property or earn money in</label>
+            <div class="hint">Besides the state you live in</div>
+          </div>
           <select id="ind-states" onchange="calcInd()"></select>
-          <div class="hint">Besides the state you live in</div>
         </div>
-      </div>
-      <div class="two-col">
-        <div class="field">
-          <label for="ind-sales">Properties you sold this year</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ind-sales">Properties you sold this year</label>
+            <div class="hint">Regular sales, not 1031 exchanges</div>
+          </div>
           <select id="ind-sales" onchange="calcInd()"></select>
-          <div class="hint">Regular sales, not 1031 exchanges</div>
         </div>
-        <div class="field">
-          <label for="ind-1031">Properties you traded in a 1031 exchange</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ind-1031">Properties you traded in a 1031 exchange</label>
+            <div class="hint">Leave at None if none</div>
+          </div>
           <select id="ind-1031" onchange="calcInd()"></select>
-          <div class="hint">Leave at None if none</div>
         </div>
       </div>
 
@@ -269,6 +466,10 @@
         <div class="rb-top">
           <div class="result-label">Your Estimate</div>
           <div class="result-amount" id="ind-total">$0</div>
+        </div>
+        <div class="cta">
+          <p>Ready to get started? Fill out our Become a Client form and we'll take it from there.</p>
+          <a class="cta-btn" id="ind-cta" href="https://www.rei.cpa/become-a-client" target="_top">Become a client</a>
         </div>
       </div>
     </div>
@@ -288,49 +489,59 @@
       <div class="tier-callout" id="ent-callout"></div>
 
       <div class="section-label">A little about the business</div>
-      <div class="two-col">
-        <div class="field">
-          <label for="ent-owners" id="ent-owners-label">How many shareholders?</label>
+      <div class="q-list">
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ent-owners" id="ent-owners-label">How many shareholders?</label>
+            <div class="hint">First 2 are included</div>
+          </div>
           <select id="ent-owners" onchange="calcEnt()"></select>
-          <div class="hint">First 2 are included</div>
         </div>
-        <div class="field">
-          <label for="ent-rentals">Rental properties the business owns</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ent-rentals">Rental properties the business owns</label>
+            <div class="hint">First 2 are included</div>
+          </div>
           <select id="ent-rentals" onchange="calcEnt()"></select>
-          <div class="hint">First 2 are included</div>
         </div>
-      </div>
-      <div class="two-col">
-        <div class="field">
-          <label for="ent-k1">Partnerships or funds the business has invested in</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ent-k1">Partnerships or funds the business has invested in</label>
+            <div class="hint">Any that send it a K-1 tax form. Leave out any we prepare.</div>
+          </div>
           <select id="ent-k1" onchange="calcEnt()"></select>
-          <div class="hint">Any that send it a K-1 tax form. Leave out any we prepare.</div>
         </div>
-        <div class="field">
-          <label for="ent-states">Other states the business owns property or earns money in</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ent-states">Other states the business owns property or earns money in</label>
+            <div class="hint">Besides your home state</div>
+          </div>
           <select id="ent-states" onchange="calcEnt()"></select>
-          <div class="hint">Besides your home state</div>
         </div>
-      </div>
-      <div class="two-col">
-        <div class="field">
-          <label for="ent-sales">Properties the business sold this year</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ent-sales">Properties the business sold this year</label>
+            <div class="hint">Regular sales, not 1031 exchanges</div>
+          </div>
           <select id="ent-sales" onchange="calcEnt()"></select>
-          <div class="hint">Regular sales, not 1031 exchanges</div>
         </div>
-        <div class="field">
-          <label for="ent-1031">Properties the business traded in a 1031 exchange</label>
+        <div class="q-row">
+          <div class="q-text">
+            <label for="ent-1031">Properties the business traded in a 1031 exchange</label>
+            <div class="hint">Leave at None if none</div>
+          </div>
           <select id="ent-1031" onchange="calcEnt()"></select>
-          <div class="hint">Leave at None if none</div>
         </div>
-      </div>
-      <div class="field hidden" id="ent-alloc-field">
-        <label for="ent-alloc">Do the owners split profits or losses differently than their ownership percentages?</label>
-        <select id="ent-alloc" onchange="calcEnt()">
-          <option value="0" selected>No, everything follows ownership percentages</option>
-          <option value="1">Yes, we have a special split</option>
-        </select>
-        <div class="hint">For example, one partner gets a larger share of the losses or a preferred return</div>
+        <div class="q-row" id="ent-alloc-field" hidden>
+          <div class="q-text">
+            <label for="ent-alloc">Do the owners split profits or losses differently than their ownership percentages?</label>
+            <div class="hint">For example, one partner gets a larger share of the losses or a preferred return</div>
+          </div>
+          <select id="ent-alloc" onchange="calcEnt()">
+            <option value="0" selected>No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
       </div>
 
       <div class="breakdown" id="ent-breakdown"></div>
@@ -339,6 +550,10 @@
         <div class="rb-top">
           <div class="result-label">Your Estimate</div>
           <div class="result-amount" id="ent-total">$0</div>
+        </div>
+        <div class="cta">
+          <p>Ready to get started? Fill out our Become a Client form and we'll take it from there.</p>
+          <a class="cta-btn" id="ent-cta" href="https://www.rei.cpa/become-a-client" target="_top">Become a client</a>
         </div>
       </div>
     </div>
@@ -392,34 +607,126 @@
   };
 
   /* What each individual plan includes (from the one-pager). Cumulative lists. */
+  /* What each individual plan includes (from the one-pager), with the
+     plain-language description shown when a visitor opens the item. */
   const IND_ITEMS = {
     compliant: [
-      'Federal tax prep (plus state(s) if applicable)',
-      'Year-round chat support for tax questions',
-      'Explanation and advice for tax notices',
-      'Audit assistance and identity theft restoration*',
-      'Tax preparation meeting',
-      'Tax return review video'
+      { t: 'Federal tax prep (plus state(s) if applicable)',
+        d: 'We prepare and e-file your federal return, plus any state returns you need. Your rentals, investments, and side businesses are all included, and we keep your depreciation and property records current from year to year.' },
+      { t: 'Year-round chat support for tax questions',
+        d: 'Send us a message any time of year, not just during tax season. It is an open line for your tax questions, including ones that have nothing to do with the return we prepared. Questions that need in-depth research or analysis may be quoted separately.' },
+      { t: 'Explanation and advice for tax notices',
+        d: 'Got a letter from the IRS or your state? Send it to us. We will tell you what it means, whether it looks right, and what you should do next.' },
+      { t: 'Audit assistance and identity theft restoration*',
+        d: 'Included through Protection Plus. If the IRS or your state audits your return, their team helps you through it. If your identity is stolen, they help you restore it.' },
+      { t: 'Tax preparation meeting',
+        d: 'At the start of tax season we meet, in our office or online, to go over your documents and ask any questions, so nothing is missed before we start your return.' },
+      { t: 'Tax return review video',
+        d: 'Before you sign, you get a recorded video walking you through your finished return: what changed from last year, what drove your refund or balance due, and anything you should know going forward.' }
     ],
     proactive: [
-      'Tax summary report',
-      'Mid-year tax consultation'
+      { t: 'Tax summary report',
+        d: 'A branded report that sums up your return in plain language: your income, deductions, tax, and the key numbers worth knowing, reviewed and signed by your CPA. A handy reference for lenders and your own planning.' },
+      { t: 'Mid-year tax consultation',
+        d: 'A one-on-one meeting partway through the year to check how your year is going. We look at new purchases, sales, or other changes so you can adjust while there is still time.' }
     ],
     strategic: [
-      'Weekly group coaching and office hours',
-      'Year-end tax forecasting and strategy meeting',
-      'Support and prepared responses to tax notices'
+      { t: 'Weekly group coaching and office hours',
+        d: 'Join our live calls every Thursday. Weeks alternate between teaching sessions on real estate tax topics and open Q&A office hours where you can bring your questions. Every session is recorded so you can watch later.' },
+      { t: 'Year-end tax forecasting and strategy meeting',
+        d: 'Before the year closes, we project your future tax liability and walk you through the strategies you can still use to reduce it. You leave with a clear plan for the rest of the year.' },
+      { t: 'Support and prepared responses to tax notices',
+        d: 'We go beyond explaining the notice: we prepare the written response for you and help you through any follow-up, so you are not left drafting letters to the IRS yourself.' }
     ]
   };
-  const IND_NOTE = '*Provided through Protection Plus, a third-party company not affiliated with '
-    + 'Cornerstone CPA, LLC. Audit representation by Cornerstone CPA is not included, but is '
-    + 'available as a separate engagement.';
+  /* Column order matches the one-pager: highest plan on the left. */
+  const DISPLAY_ORDER = ['strategic', 'proactive', 'compliant'];
+  let indTier = CONFIG.ind.defaultTier;
+
+  const CHECK_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">'
+    + '<circle cx="11" cy="13" r="8.5" fill="none" stroke="#fff" stroke-width="2.2"/>'
+    + '<path d="M7 12.6l3.4 3.4L21 4.5" fill="none" stroke="#fff" stroke-width="2.6" '
+    + 'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const CHEV_SVG = '<svg class="chev" width="14" height="14" viewBox="0 0 12 8" aria-hidden="true">'
+    + '<path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+  function buildPlanTable() {
+    const c = CONFIG.ind;
+    const rank = t => c.tierOrder.indexOf(t);
+    const rows = [];
+    c.tierOrder.forEach(level => IND_ITEMS[level].forEach(item => rows.push({ item, level })));
+
+    let h = '<colgroup><col class="c-feat">'
+      + DISPLAY_ORDER.map(() => '<col class="c-tier">').join('') + '</colgroup>';
+    h += '<thead><tr><th class="feat-head">What\'s included</th>'
+      + DISPLAY_ORDER.map(t => '<th class="tier-head t-' + t + '" data-tier="' + t + '">'
+        + c.tiers[t].name + '</th>').join('') + '</tr></thead><tbody>';
+    rows.forEach(r => {
+      const n = rows.indexOf(r);
+      h += '<tr><td class="feat"><button type="button" class="feat-btn" aria-expanded="false" '
+        + 'aria-controls="feat-desc-' + n + '"><span class="feat-name">' + r.item.t + '</span>' + CHEV_SVG
+        + '</button><div class="feat-desc" id="feat-desc-' + n + '">' + r.item.d + '</div></td>'
+        + DISPLAY_ORDER.map(t => '<td class="cell t-' + t + '" data-tier="' + t + '">'
+          + (rank(t) >= rank(r.level) ? CHECK_SVG : '') + '</td>').join('') + '</tr>'
+        + '<tr class="desc-row" id="desc-row-' + n + '"><td colspan="' + (DISPLAY_ORDER.length + 1) + '">'
+        + r.item.d + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr><td class="price-label">Starting at**</td>'
+      + DISPLAY_ORDER.map(t => '<td class="price t-' + t + '" data-tier="' + t + '">'
+        + fmt(c.tiers[t].price) + '</td>').join('') + '</tr>'
+      + '<tr><td></td>' + DISPLAY_ORDER.map(t => '<td class="choose">'
+        + '<button type="button" class="choose-btn c-' + t + '" data-tier="' + t + '"></button></td>').join('')
+      + '</tr></tfoot>';
+
+    const table = document.getElementById('ind-plans');
+    table.innerHTML = h;
+    table.addEventListener('click', e => {
+      const fb = e.target.closest('.feat-btn');
+      if (fb) {
+        const open = fb.getAttribute('aria-expanded') !== 'true';
+        fb.setAttribute('aria-expanded', open);
+        document.getElementById(fb.getAttribute('aria-controls')).classList.toggle('open', open);
+        document.getElementById(fb.getAttribute('aria-controls').replace('feat-desc', 'desc-row')).classList.toggle('open', open);
+        reportHeight();
+        return;
+      }
+      const el = e.target.closest('[data-tier]');
+      if (el) { indTier = el.dataset.tier; calcInd(); }
+    });
+  }
+
+  function renderPlanSelection() {
+    document.querySelectorAll('#ind-plans [data-tier]').forEach(el => {
+      const on = el.dataset.tier === indTier;
+      if (el.classList.contains('choose-btn')) {
+        el.classList.toggle('selected', on);
+        el.textContent = on ? 'Selected' : 'Choose';
+        el.setAttribute('aria-pressed', on);
+      } else if (el.classList.contains('tier-head')) {
+        el.classList.toggle('sel', on);
+      }
+    });
+  }
 
   const ENT_ITEMS = [
     'Federal and all required state returns',
     'Depreciation and cost basis tracked and kept current',
     'A K-1 tax form prepared for every owner'
   ];
+
+  /* Become a Client form (GoHighLevel). The page's answers are sent to the form's
+     hidden "Pricing Calculator Details" field through its query key, so the
+     prospect's own "Tell us about yourself" box is left for them to fill in. */
+  const FORM_URL  = 'https://www.rei.cpa/become-a-client';
+  const CALC_KEY  = 'multi_line_6e9q';
+
+  function optText(id) { const el = document.getElementById(id); return el.options[el.selectedIndex].text; }
+
+  function setCta(id, heading, lines) {
+    const details = heading + '\n' + lines.join('\n');
+    document.getElementById(id).href = FORM_URL + '?' + CALC_KEY + '=' + encodeURIComponent(details);
+  }
 
   function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function num(id) { const v = parseInt(document.getElementById(id).value, 10); return isNaN(v) || v < 0 ? 0 : v; }
@@ -464,12 +771,8 @@
 
   function calcInd() {
     const c = CONFIG.ind;
-    const tier = document.getElementById('ind-tier').value;
-
-    // cumulative inclusions up to the chosen plan
-    const items = [];
-    for (const t of c.tierOrder) { items.push(...IND_ITEMS[t]); if (t === tier) break; }
-    renderCallout('ind-tier-callout', items, IND_NOTE);
+    const tier = indTier;
+    renderPlanSelection();
 
     const rentals = extra(num('ind-rentals'), c.rentalsIncluded);
     const base    = c.tiers[tier].price;
@@ -484,7 +787,7 @@
     renderBreakdown('ind-breakdown', [
       { label: c.tiers[tier].name + ' plan',                 value: base },
       { label: 'Additional rental properties (' + rentals + ')', value: rentFee, show: rentFee > 0 },
-      { label: 'Partnerships and funds',                     value: k1Fee,   show: k1Fee > 0 },
+      { label: 'Business and fund investments',               value: k1Fee,   show: k1Fee > 0 },
       { label: 'Business or farm',                           value: bizFee,  show: bizFee > 0 },
       { label: 'Other states',                               value: stFee,   show: stFee > 0 },
       { label: 'Property sales',                             value: saleFee, show: saleFee > 0 },
@@ -492,6 +795,16 @@
       { label: 'Estimated total',                            value: total,   total: true }
     ]);
     document.getElementById('ind-total').textContent = fmt(total);
+    setCta('ind-cta', 'Personal taxes', [
+      'Plan: ' + c.tiers[tier].name,
+      'Rental properties: ' + num('ind-rentals'),
+      'Businesses or funds I own a share of: ' + num('ind-k1'),
+      'Business or farm: ' + optText('ind-schc'),
+      'Other states: ' + num('ind-states'),
+      'Properties sold this year: ' + num('ind-sales'),
+      '1031 exchanges this year: ' + num('ind-1031'),
+      'Estimate: ' + fmt(total)
+    ]);
     reportHeight();
   }
 
@@ -502,7 +815,7 @@
     const isPartnership = type === 'partnership';
 
     document.getElementById('ent-owners-label').textContent = 'How many ' + t.ownerWord + '?';
-    document.getElementById('ent-alloc-field').classList.toggle('hidden', !isPartnership);
+    document.getElementById('ent-alloc-field').hidden = !isPartnership;
 
     const owners  = extra(Math.max(1, num('ent-owners')), c.ownersIncluded);
     const rentals = extra(num('ent-rentals'), c.rentalsIncluded);
@@ -528,6 +841,18 @@
       { label: 'Estimated total',                                 value: total,   total: true }
     ]);
     document.getElementById('ent-total').textContent = fmt(total);
+    const entLines = [
+      'Business type: ' + t.name,
+      (isPartnership ? 'Partners: ' : 'Shareholders: ') + Math.max(1, num('ent-owners')),
+      'Rental properties: ' + num('ent-rentals'),
+      'Businesses or funds it has invested in: ' + num('ent-k1'),
+      'Other states: ' + num('ent-states'),
+      'Properties sold this year: ' + num('ent-sales'),
+      '1031 exchanges this year: ' + num('ent-1031')
+    ];
+    if (isPartnership) entLines.push('Special profit or loss split: ' + optText('ent-alloc'));
+    entLines.push('Estimate: ' + fmt(total));
+    setCta('ent-cta', 'Business taxes', entLines);
     reportHeight();
   }
 
@@ -538,16 +863,7 @@
   window.addEventListener('resize', reportHeight);
 
   /* init */
-  (function buildTierSelect() {
-    const c = CONFIG.ind, sel = document.getElementById('ind-tier');
-    c.tierOrder.forEach(k => {
-      const o = document.createElement('option');
-      o.value = k;
-      o.textContent = c.tiers[k].name + ', starting at ' + fmt(c.tiers[k].price);
-      if (k === c.defaultTier) o.selected = true;
-      sel.appendChild(o);
-    });
-  })();
+  buildPlanTable();
   renderCallout('ent-callout', ENT_ITEMS);
 
   buildDropdown('ind-rentals', 0, 40, 2, 'property', 'properties');
