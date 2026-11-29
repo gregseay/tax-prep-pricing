@@ -856,11 +856,17 @@
     reportHeight();
   }
 
+  /* Tell the host page (rei.cpa) how tall this calculator is, so it can size the
+     iframe. Sent on load, on every size change, and whenever the host asks. */
   function reportHeight() {
     window.parent.postMessage({ frameHeight: document.body.scrollHeight }, '*');
   }
   window.addEventListener('load', reportHeight);
   window.addEventListener('resize', reportHeight);
+  window.addEventListener('message', e => {
+    if (e.data === 'cornerstone:getHeight') reportHeight();
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(reportHeight).observe(document.body);
 
   /* init */
   buildPlanTable();
