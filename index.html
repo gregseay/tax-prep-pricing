@@ -886,6 +886,33 @@
 
   calcInd();
   calcEnt();
+
+  /* Google Analytics. Tells the host page (rei.cpa) what visitors do here; a script in
+     Squarespace Code Injection passes these to GA4. Sends no personal information. */
+  (function () {
+    var TOOL = 'tax_prep_pricing';
+    function track(name, params) {
+      var p = { tool: TOOL };
+      for (var k in (params || {})) p[k] = params[k];
+      try { window.parent.postMessage({ cornerstoneEvent: name, params: p }, '*'); } catch (e) {}
+    }
+    var used = false;
+    document.addEventListener('change', function () {
+      if (!used) { used = true; track('pricing_calculator_used'); }
+    }, true);
+    document.addEventListener('click', function (e) {
+      var tab = e.target.closest('.tab');
+      if (tab) { track('pricing_tab_select', { tab: tab.textContent.trim() }); return; }
+      var tier = e.target.closest('[data-tier]');
+      if (tier) { track('pricing_plan_select', { plan: tier.dataset.tier }); return; }
+      var a = e.target.closest('a[href*="become-a-client"]');
+      if (a) {
+        var plan = a.closest('.plan');
+        var name = plan && plan.querySelector('.plan-name');
+        track('pricing_cta_click', { cta_label: a.textContent.trim(), plan: name ? name.textContent.trim() : '' });
+      }
+    }, true);
+  })();
 </script>
 </body>
 </html>
